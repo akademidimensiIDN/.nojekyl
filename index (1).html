@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Prompt Mastery — Skripsi & Tesis Lebih Cepat</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', sans-serif; background: #0a0a0f; color: #f0f0f0; overflow-x: hidden; }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, #0d0d1a 0%, #1a0533 50%, #0d1a0d 100%); padding: 60px 20px 50px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(ellipse at center, rgba(138,43,226,0.12) 0%, transparent 60%); pointer-events: none; }
+  .badge-top { display: inline-block; background: linear-gradient(90deg, #7c3aed, #06b6d4); color: #fff; font-size: 12px; font-weight: 700; padding: 6px 18px; border-radius: 50px; letter-spacing: 1px; margin-bottom: 20px; text-transform: uppercase; }
+  .hero h1 { font-size: clamp(28px, 5vw, 52px); font-weight: 900; line-height: 1.15; margin-bottom: 16px; }
+  .hero h1 span { background: linear-gradient(90deg, #a855f7, #06b6d4, #22d3ee); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-sub { font-size: clamp(15px, 2vw, 18px); color: #a0a0c0; max-width: 600px; margin: 0 auto 30px; line-height: 1.6; }
+  .price-block { background: rgba(255,255,255,0.05); border: 1px solid rgba(138,43,226,0.3); border-radius: 16px; display: inline-block; padding: 20px 40px; margin-bottom: 28px; }
+  .price-old { text-decoration: line-through; color: #888; font-size: 18px; }
+  .price-new { font-size: 42px; font-weight: 900; color: #22d3ee; }
+  .price-label { font-size: 13px; color: #aaa; margin-top: 4px; }
+  .btn-cta { display: inline-block; background: linear-gradient(135deg, #7c3aed, #06b6d4); color: #fff; font-size: 18px; font-weight: 800; padding: 18px 48px; border-radius: 50px; text-decoration: none; cursor: pointer; border: none; letter-spacing: 0.5px; box-shadow: 0 0 30px rgba(124,58,237,0.4); transition: transform 0.2s, box-shadow 0.2s; }
+  .btn-cta:hover { transform: scale(1.04); box-shadow: 0 0 50px rgba(124,58,237,0.6); }
+  .hero-note { font-size: 12px; color: #666; margin-top: 14px; }
+
+  /* SECTIONS */
+  section { padding: 60px 20px; max-width: 860px; margin: 0 auto; }
+  .section-label { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #7c3aed; margin-bottom: 10px; }
+  .section-title { font-size: clamp(22px, 3.5vw, 36px); font-weight: 800; margin-bottom: 16px; line-height: 1.25; }
+  .section-desc { color: #a0a0c0; line-height: 1.7; font-size: 15px; margin-bottom: 30px; }
+  .divider { border: none; border-top: 1px solid rgba(255,255,255,0.07); margin: 10px 0; }
+
+  /* FITUR */
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .feature-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(124,58,237,0.2); border-radius: 14px; padding: 22px; transition: border-color 0.2s; }
+  .feature-card:hover { border-color: rgba(124,58,237,0.6); }
+  .feature-icon { font-size: 30px; margin-bottom: 12px; }
+  .feature-title { font-weight: 700; font-size: 15px; margin-bottom: 6px; color: #e0e0ff; }
+  .feature-desc { font-size: 13px; color: #888aaa; line-height: 1.6; }
+
+  /* ISI PRODUK */
+  .bonus-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .bonus-list li { background: rgba(6,182,212,0.07); border: 1px solid rgba(6,182,212,0.2); border-radius: 10px; padding: 14px 16px; font-size: 14px; display: flex; align-items: flex-start; gap: 10px; }
+  .bonus-list li::before { content: '✦'; color: #06b6d4; flex-shrink: 0; margin-top: 1px; }
+
+  /* TESTIMONI */
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .testi-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 20px; }
+  .testi-stars { color: #f59e0b; font-size: 16px; margin-bottom: 10px; letter-spacing: 2px; }
+  .testi-text { font-size: 14px; color: #c0c0d8; line-height: 1.65; font-style: italic; margin-bottom: 14px; }
+  .testi-author { display: flex; align-items: center; gap: 10px; }
+  .testi-avatar { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0; }
+  .testi-name { font-weight: 700; font-size: 13px; }
+  .testi-role { font-size: 12px; color: #888; }
+
+  /* QRIS */
+  .qris-box { background: rgba(255,255,255,0.04); border: 1px solid rgba(6,182,212,0.3); border-radius: 20px; padding: 40px 30px; text-align: center; }
+  .qris-img-wrap { background: #fff; border-radius: 16px; padding: 20px; display: inline-block; margin: 20px 0; }
+  .qris-svg { display: block; }
+  .qris-note { font-size: 13px; color: #888; margin-top: 10px; }
+  .step-list { list-style: none; text-align: left; max-width: 380px; margin: 20px auto 0; }
+  .step-list li { padding: 10px 0; font-size: 14px; color: #c0c0d8; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; gap: 12px; align-items: flex-start; }
+  .step-num { background: linear-gradient(135deg, #7c3aed, #06b6d4); color: #fff; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+
+  /* FAQ */
+  .faq-item { border-bottom: 1px solid rgba(255,255,255,0.07); padding: 18px 0; cursor: pointer; }
+  .faq-q { font-size: 15px; font-weight: 600; color: #e0e0ff; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .faq-toggle { color: #7c3aed; font-size: 20px; flex-shrink: 0; transition: transform 0.2s; }
+  .faq-a { font-size: 14px; color: #a0a0c0; line-height: 1.7; padding-top: 12px; display: none; }
+  .faq-item.open .faq-a { display: block; }
+  .faq-item.open .faq-toggle { transform: rotate(45deg); }
+
+  /* ANGGOTA */
+  .member-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+  .member-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(124,58,237,0.2); border-radius: 14px; padding: 20px 14px; text-align: center; }
+  .member-avatar { width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; }
+  .member-nim { font-size: 11px; color: #7c3aed; letter-spacing: 0.5px; margin-bottom: 4px; font-weight: 600; }
+  .member-name { font-size: 13px; font-weight: 700; color: #e0e0ff; }
+
+  /* FOOTER */
+  footer { background: rgba(0,0,0,0.4); border-top: 1px solid rgba(255,255,255,0.06); text-align: center; padding: 30px 20px; font-size: 13px; color: #555; }
+
+  /* STICKY CTA */
+  .sticky-cta { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(10,10,20,0.95); backdrop-filter: blur(10px); border-top: 1px solid rgba(124,58,237,0.3); padding: 14px 20px; display: flex; align-items: center; justify-content: center; gap: 20px; z-index: 999; }
+  .sticky-price { font-size: 18px; font-weight: 800; color: #22d3ee; }
+  .sticky-btn { background: linear-gradient(135deg, #7c3aed, #06b6d4); color: #fff; padding: 12px 30px; border-radius: 50px; font-weight: 700; font-size: 14px; text-decoration: none; cursor: pointer; border: none; white-space: nowrap; }
+
+  body { padding-bottom: 70px; }
+
+  @media (max-width: 500px) {
+    .hero { padding: 40px 16px 40px; }
+    .price-block { padding: 16px 24px; }
+    .price-new { font-size: 34px; }
+    .btn-cta { font-size: 15px; padding: 15px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge-top">🔥 Promo Terbatas — Hanya Hari Ini!</div>
+  <h1>Kuasai AI Prompt Mastery<br>untuk <span>Skripsi & Tesis</span><br>dalam 3 Hari!</h1>
+  <p class="hero-sub">E-Book + Template Prompt AI lengkap yang membantu mahasiswa menyelesaikan karya tulis ilmiah lebih cepat, lebih cerdas, dan bebas plagiarisme.</p>
+  <div class="price-block">
+    <div class="price-old">Rp 150.000</div>
+    <div class="price-new">Rp 1,00</div>
+    <div class="price-label">✅ Akses Seumur Hidup + Bonus Eksklusif</div>
+  </div>
+  <br>
+  <a class="btn-cta" onclick="document.getElementById('qris-section').scrollIntoView({behavior:'smooth'})">🚀 Dapatkan Sekarang — Bayar Rp 1!</a>
+  <p class="hero-note">🔒 Pembayaran aman via QRIS · 200+ mahasiswa sudah membuktikan</p>
+</div>
+
+<!-- MASALAH -->
+<section>
+  <div class="section-label">Apakah kamu mengalami ini?</div>
+  <div class="section-title">Stuck saat mengerjakan skripsi atau tesis?</div>
+  <div class="section-desc">Banyak mahasiswa menghabiskan berbulan-bulan hanya untuk riset dan penulisan — padahal ada cara lebih cepat. E-Book kami mengajarkan cara memanfaatkan AI sebagai asisten riset pribadimu.</div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">😩</div>
+      <div class="feature-title">Bingung mulai dari mana?</div>
+      <div class="feature-desc">Topik penelitian, kerangka bab, hingga rumusan masalah — semua ada template prompt-nya.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⏰</div>
+      <div class="feature-title">Deadline mepet?</div>
+      <div class="feature-desc">Dengan prompt yang tepat, proses penulisan bisa 5–10× lebih cepat tanpa mengorbankan kualitas.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">😰</div>
+      <div class="feature-title">Takut plagiarisme?</div>
+      <div class="feature-desc">Panduan penggunaan AI yang etis dan teknik parafrase agar karya kamu tetap orisinal.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💸</div>
+      <div class="feature-title">Jasa bimbingan mahal?</div>
+      <div class="feature-desc">Dengan e-book ini, kamu bisa mandiri tanpa harus bayar jutaan ke jasa penulisan.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ISI PRODUK -->
+<section>
+  <div class="section-label">Apa yang kamu dapatkan?</div>
+  <div class="section-title">Paket Lengkap AI Prompt Mastery 📦</div>
+  <div class="section-desc">Bukan sekadar e-book biasa — ini adalah sistem lengkap untuk menyelesaikan karya tulis ilmiah dengan bantuan AI.</div>
+  <ul class="bonus-list">
+    <li><strong>E-Book Utama</strong> — 80+ halaman panduan penggunaan AI untuk skripsi & tesis (PDF)</li>
+    <li><strong>100+ Template Prompt</strong> — Siap pakai untuk setiap bagian karya ilmiah</li>
+    <li><strong>Panduan Anti-Plagiarisme</strong> — Teknik parafrase & sitasi yang benar saat menggunakan AI</li>
+    <li><strong>Checklist Bab per Bab</strong> — Pastikan skripsimu tidak ada bagian yang terlewat</li>
+    <li><strong>Bonus: Prompt Review Jurnal</strong> — Cara menganalisis jurnal ilmiah dalam 5 menit</li>
+    <li><strong>Bonus: Kamus Istilah Akademik AI</strong> — Kuasai terminologi yang sering diminta dosen</li>
+    <li><strong>Bonus: Template PPT Sidang</strong> — Desain siap pakai untuk presentasi sidang</li>
+    <li><strong>Akses Update Seumur Hidup</strong> — Dapatkan versi terbaru tanpa biaya tambahan</li>
+  </ul>
+</section>
+
+<hr class="divider">
+
+<!-- KEUNGGULAN -->
+<section>
+  <div class="section-label">Kenapa pilih kami?</div>
+  <div class="section-title">Keunggulan yang Tidak Bisa Kamu Tolak ✨</div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🎯</div>
+      <div class="feature-title">Dibuat oleh Mahasiswa, untuk Mahasiswa</div>
+      <div class="feature-desc">Kami paham betul perjuangan skripsi karena kami juga merasakannya. Konten 100% relevan dan praktis.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🤖</div>
+      <div class="feature-title">Kompatibel dengan Semua AI</div>
+      <div class="feature-desc">ChatGPT, Claude, Gemini, Copilot — semua prompt diuji di berbagai platform AI terpopuler.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📚</div>
+      <div class="feature-title">Berbasis Standar Akademik Indonesia</div>
+      <div class="feature-desc">Disesuaikan dengan pedoman penulisan ilmiah yang berlaku di perguruan tinggi Indonesia.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💬</div>
+      <div class="feature-title">Support via Grup WhatsApp</div>
+      <div class="feature-desc">Bergabung dengan komunitas 200+ mahasiswa. Tanya jawab dan saling support!</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- TESTIMONI -->
+<section>
+  <div class="section-label">Kata mereka yang sudah membuktikan</div>
+  <div class="section-title">Testimoni Nyata dari Pengguna 🌟</div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Awalnya skeptis, tapi setelah pakai template promptnya, Bab 1–3 skripsi saya selesai dalam 2 minggu! Dosen juga puas sama hasilnya. Worth it banget walau cuma Rp 1!"</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background: rgba(124,58,237,0.2); color: #a855f7;">RA</div>
+        <div><div class="testi-name">Rina Agustina</div><div class="testi-role">Mahasiswa S1 Ekonomi, Universitas Lampung</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Template review jurnalnya gila sih. Yang biasanya butuh 3 jam baca jurnal, sekarang 20 menit udah dapet poin pentingnya. Tesis saya lulus dengan revisi minimal!"</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background: rgba(6,182,212,0.2); color: #06b6d4;">BH</div>
+        <div><div class="testi-name">Budi Hartono</div><div class="testi-role">Mahasiswa S2 Manajemen, IAIN Metro</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Saya hampir bayar jasa skripsi Rp 3 juta. Untung ketemu e-book ini dulu. Akhirnya bisa kerjain sendiri, hasilnya lebih memuaskan dan nggak was-was ketahuan."</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background: rgba(34,211,238,0.15); color: #22d3ee;">DP</div>
+        <div><div class="testi-name">Dewi Puspita</div><div class="testi-role">Mahasiswa S1 Hukum, Unila</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Grup WA-nya aktif dan helpfull. Pas ada yang bingung, langsung dijawab sama anggota lain. Komunitasnya asik, nggak ngerasa sendirian ngerjain skripsi."</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background: rgba(168,85,247,0.2); color: #c084fc;">MF</div>
+        <div><div class="testi-name">Muhammad Fauzi</div><div class="testi-role">Mahasiswa S1 Teknik Informatika, UBL</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Template PPT sidang-nya profesional banget. Dosen penguji sampai nanya siapa yang design. Hehe. Sidang lancar, lulus cumlaude!"</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background: rgba(249,115,22,0.2); color: #fb923c;">SN</div>
+        <div><div class="testi-name">Sari Nurhaliza</div><div class="testi-role">Mahasiswa S1 Pendidikan, STKIP Lampung</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Bayar Rp 1 dapat ilmu senilai jutaan. Ini bukan lebay — emang segitu nilainya. Kalau tau dari awal, pasti udah beli jauh-jauh hari. Recommended!"</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background: rgba(20,184,166,0.2); color: #2dd4bf;">YP</div>
+        <div><div class="testi-name">Yoga Pratama</div><div class="testi-role">Mahasiswa S1 Akuntansi, Universitas Teknokrat</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- QRIS -->
+<section id="qris-section">
+  <div class="section-label">Cara Pembayaran</div>
+  <div class="section-title">Bayar Sekarang, Akses Langsung! 💳</div>
+  <div class="qris-box">
+    <p style="font-size: 22px; font-weight: 800; color: #22d3ee; margin-bottom: 6px;">Total Bayar: Rp 1,00</p>
+    <p style="font-size: 13px; color: #888; margin-bottom: 4px;">Scan QR Code di bawah ini menggunakan aplikasi dompet digital atau mobile banking apapun</p>
+    <div class="qris-img-wrap">
+      <!-- GANTI gambar QRIS di bawah ini dengan QRIS asli milik kelompok Anda -->
+      <svg class="qris-svg" width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <rect width="200" height="200" fill="white"/>
+        <rect x="10" y="10" width="60" height="60" rx="4" fill="none" stroke="#000" stroke-width="5"/>
+        <rect x="18" y="18" width="44" height="44" rx="2" fill="#000"/>
+        <rect x="26" y="26" width="28" height="28" rx="1" fill="white"/>
+        <rect x="130" y="10" width="60" height="60" rx="4" fill="none" stroke="#000" stroke-width="5"/>
+        <rect x="138" y="18" width="44" height="44" rx="2" fill="#000"/>
+        <rect x="146" y="26" width="28" height="28" rx="1" fill="white"/>
+        <rect x="10" y="130" width="60" height="60" rx="4" fill="none" stroke="#000" stroke-width="5"/>
+        <rect x="18" y="138" width="44" height="44" rx="2" fill="#000"/>
+        <rect x="26" y="146" width="28" height="28" rx="1" fill="white"/>
+        <g fill="#000">
+          <rect x="82" y="10" width="8" height="8"/>
+          <rect x="98" y="10" width="8" height="8"/>
+          <rect x="114" y="10" width="8" height="8"/>
+          <rect x="82" y="26" width="8" height="8"/>
+          <rect x="114" y="26" width="8" height="8"/>
+          <rect x="82" y="42" width="8" height="8"/>
+          <rect x="90" y="42" width="8" height="8"/>
+          <rect x="98" y="42" width="8" height="8"/>
+          <rect x="114" y="42" width="8" height="8"/>
+          <rect x="82" y="58" width="8" height="8"/>
+          <rect x="98" y="58" width="8" height="8"/>
+          <rect x="10" y="82" width="8" height="8"/>
+          <rect x="26" y="82" width="8" height="8"/>
+          <rect x="42" y="82" width="8" height="8"/>
+          <rect x="58" y="82" width="8" height="8"/>
+          <rect x="82" y="82" width="8" height="8"/>
+          <rect x="98" y="82" width="8" height="8"/>
+          <rect x="114" y="82" width="8" height="8"/>
+          <rect x="130" y="82" width="8" height="8"/>
+          <rect x="146" y="82" width="8" height="8"/>
+          <rect x="162" y="82" width="8" height="8"/>
+          <rect x="178" y="82" width="8" height="8"/>
+          <rect x="10" y="98" width="8" height="8"/>
+          <rect x="42" y="98" width="8" height="8"/>
+          <rect x="82" y="98" width="8" height="8"/>
+          <rect x="114" y="98" width="8" height="8"/>
+          <rect x="130" y="98" width="8" height="8"/>
+          <rect x="162" y="98" width="8" height="8"/>
+          <rect x="10" y="114" width="8" height="8"/>
+          <rect x="26" y="114" width="8" height="8"/>
+          <rect x="58" y="114" width="8" height="8"/>
+          <rect x="82" y="114" width="8" height="8"/>
+          <rect x="98" y="114" width="8" height="8"/>
+          <rect x="146" y="114" width="8" height="8"/>
+          <rect x="178" y="114" width="8" height="8"/>
+          <rect x="82" y="130" width="8" height="8"/>
+          <rect x="114" y="130" width="8" height="8"/>
+          <rect x="130" y="130" width="8" height="8"/>
+          <rect x="162" y="130" width="8" height="8"/>
+          <rect x="178" y="130" width="8" height="8"/>
+          <rect x="82" y="146" width="8" height="8"/>
+          <rect x="98" y="146" width="8" height="8"/>
+          <rect x="130" y="146" width="8" height="8"/>
+          <rect x="162" y="146" width="8" height="8"/>
+          <rect x="82" y="162" width="8" height="8"/>
+          <rect x="114" y="162" width="8" height="8"/>
+          <rect x="146" y="162" width="8" height="8"/>
+          <rect x="178" y="162" width="8" height="8"/>
+          <rect x="82" y="178" width="8" height="8"/>
+          <rect x="98" y="178" width="8" height="8"/>
+          <rect x="130" y="178" width="8" height="8"/>
+          <rect x="162" y="178" width="8" height="8"/>
+        </g>
+        <rect x="34" y="88" width="20" height="20" fill="white"/>
+        <text x="100" y="104" text-anchor="middle" font-family="Arial" font-size="9" font-weight="bold" fill="#cc0000">QRIS</text>
+      </svg>
+    </div>
+    <p style="font-size: 16px; font-weight: 700; color: #e0e0ff; margin-bottom: 4px;">A.n. Kelompok AI Prompt Mastery</p>
+    <p class="qris-note">* Ganti QR di atas dengan QRIS asli Anda dari bank / dompet digital</p>
+
+    <ol class="step-list">
+      <li><div class="step-num">1</div>Screenshot atau scan QR Code di atas</li>
+      <li><div class="step-num">2</div>Buka aplikasi m-banking / GoPay / OVO / Dana / dll</li>
+      <li><div class="step-num">3</div>Pilih menu Scan QR / QRIS</li>
+      <li><div class="step-num">4</div>Masukkan nominal <strong>Rp 1</strong></li>
+      <li><div class="step-num">5</div>Kirim bukti transfer ke WhatsApp kami</li>
+      <li><div class="step-num">6</div>Link download dikirim dalam &lt; 5 menit!</li>
+    </ol>
+
+    <div style="margin-top: 24px;">
+      <a class="btn-cta" href="https://wa.me/6285716290183?text=Halo%2C%20saya%20sudah%20bayar%20Rp1%20untuk%20AI%20Prompt%20Mastery%2C%20ini%20buktinya%3A" target="_blank" style="font-size: 15px; padding: 14px 36px;">
+        📱 Kirim Bukti via WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FAQ -->
+<section>
+  <div class="section-label">Pertanyaan yang sering diajukan</div>
+  <div class="section-title">FAQ — Tanya Jawab 💬</div>
+  <div id="faq-container">
+    <div class="faq-item">
+      <div class="faq-q">Apakah e-book ini legal dan etis digunakan? <span class="faq-toggle">+</span></div>
+      <div class="faq-a">Ya, 100% legal! E-book ini mengajarkan cara menggunakan AI sebagai alat bantu riset dan penulisan, bukan menyuruh kamu copy-paste mentah. Kami juga menyertakan panduan etika akademik penggunaan AI sesuai aturan yang berlaku.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Apakah cocok untuk semua jurusan? <span class="faq-toggle">+</span></div>
+      <div class="faq-a">Ya! Meski contoh dalam e-book bervariasi, prinsip dan template prompt yang kami buat bersifat universal dan bisa diadaptasi untuk semua jurusan — dari IPA, IPS, Teknik, Hukum, hingga Seni.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Bagaimana cara mendapatkan e-book setelah bayar? <span class="faq-toggle">+</span></div>
+      <div class="faq-a">Setelah transfer Rp 1 via QRIS, kirim bukti pembayaran ke WhatsApp kami. Tim kami akan memverifikasi dan mengirimkan link download dalam waktu kurang dari 5 menit (jam aktif: 08.00–22.00 WIB).</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Kenapa harganya cuma Rp 1? <span class="faq-toggle">+</span></div>
+      <div class="faq-a">Ini adalah program promosi edukasi dari kelompok kami. Kami ingin sebanyak mungkin mahasiswa merasakan manfaat AI untuk karya ilmiah tanpa hambatan biaya. Harga ini berlaku terbatas!</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Apakah ada garansi uang kembali? <span class="faq-toggle">+</span></div>
+      <div class="faq-a">Mengingat harganya hanya Rp 1, kami tidak menyediakan refund. Tapi kami yakin 100% kamu tidak akan kecewa. Jika ada masalah teknis saat akses file, hubungi kami dan kami bantu selesaikan.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Apakah bisa diakses di HP? <span class="faq-toggle">+</span></div>
+      <div class="faq-a">Tentu! E-book dalam format PDF yang bisa dibaca di HP, tablet, atau laptop. Template juga tersedia dalam format yang kompatibel dengan Google Docs dan Microsoft Word.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Apakah ada update di masa depan? <span class="faq-toggle">+</span></div>
+      <div class="faq-a">Ya! Setiap ada pembaruan (misalnya saat AI tools berkembang), kamu otomatis mendapat akses ke versi terbaru GRATIS karena kamu sudah terdaftar sebagai member seumur hidup.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ANGGOTA -->
+<section>
+  <div class="section-label">Tim di balik produk ini</div>
+  <div class="section-title">Anggota Kelompok 👨‍🎓👩‍🎓</div>
+  <div class="section-desc">Produk ini dibuat dengan sepenuh hati oleh kelompok mahasiswa yang peduli dengan kemajuan pendidikan berbasis teknologi.</div>
+  <div class="member-grid">
+    <div class="member-card">
+      <div class="member-avatar" style="background: rgba(124,58,237,0.2); color: #a855f7;">MS</div>
+      <div class="member-nim">NIM: 992025017</div>
+      <div class="member-name">M. Syaifullah Akbar</div>
+    </div>
+    <div class="member-card">
+      <div class="member-avatar" style="background: rgba(6,182,212,0.2); color: #06b6d4;">AR</div>
+      <div class="member-nim">NIM: 992025013</div>
+      <div class="member-name">Agili Romadhon</div>
+    </div>
+    <div class="member-card">
+      <div class="member-avatar" style="background: rgba(34,211,238,0.15); color: #22d3ee;">DB</div>
+      <div class="member-nim">NIM: 992025014</div>
+      <div class="member-name">Dwi Bunga Rahma Hidayah</div>
+    </div>
+    <div class="member-card">
+      <div class="member-avatar" style="background: rgba(168,85,247,0.2); color: #c084fc;">AN</div>
+      <div class="member-nim">NIM: 992025018</div>
+      <div class="member-name">Aqila Nur Aini</div>
+    </div>
+    <div class="member-card">
+      <div class="member-avatar" style="background: rgba(249,115,22,0.2); color: #fb923c;">HF</div>
+      <div class="member-nim">NIM: 312023054</div>
+      <div class="member-name">Hanindya Fidira Damayanti</div>
+    </div>
+  </div>
+  <p style="font-size: 13px; color: #666; text-align: center; margin-top: 20px;">📍 Program Studi Sistem Informasi · Universitas Nusantara Mandiri · Angkatan 2025</p>
+</section>
+
+<hr class="divider">
+
+<!-- FINAL CTA -->
+<section style="text-align: center; padding-bottom: 60px;">
+  <div class="section-label">Jangan sampai menyesal!</div>
+  <div class="section-title">Ambil Sekarang Sebelum Promo Berakhir ⚡</div>
+  <p style="color: #a0a0c0; margin-bottom: 30px; font-size: 15px;">Harga Rp 1 ini tidak akan berlangsung selamanya. Ratusan mahasiswa sudah membuktikannya.</p>
+  <a class="btn-cta" onclick="document.getElementById('qris-section').scrollIntoView({behavior:'smooth'})">🎓 Ya, Saya Mau Lulus Lebih Cepat!</a>
+  <p style="font-size: 12px; color: #555; margin-top: 16px;">⭐ 4.9/5 dari 200+ ulasan mahasiswa</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 AI Prompt Mastery — Kelompok Mahasiswa</p>
+  <p style="margin-top: 6px;">Dibuat dengan ❤️ untuk membantu sesama mahasiswa Indonesia</p>
+</footer>
+
+<!-- STICKY CTA -->
+<div class="sticky-cta">
+  <div>
+    <div style="font-size: 11px; color: #888;">Harga spesial hari ini</div>
+    <div class="sticky-price">Rp 1,00 saja!</div>
+  </div>
+  <button class="sticky-btn" onclick="document.getElementById('qris-section').scrollIntoView({behavior:'smooth'})">⚡ Beli Sekarang</button>
+</div>
+
+<script>
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
